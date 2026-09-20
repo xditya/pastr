@@ -220,6 +220,8 @@
   font-size: 15px;
   line-height: 1.7;
   max-width: 72ch;
+  /* Long URLs / tokens wrap instead of widening the article. */
+  overflow-wrap: anywhere;
 }
 .prose > * + * {
   margin-top: 0.9em;
@@ -289,6 +291,10 @@
   padding-left: 1em;
   color: var(--fg-muted);
 }
+.prose .table-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+}
 .prose table {
   border-collapse: collapse;
   width: 100%;
@@ -299,6 +305,9 @@
   border: 1px solid var(--border);
   padding: 0.4em 0.7em;
   text-align: left;
+  /* Cells keep readable widths; the wrapper scrolls instead of breaking every word. */
+  overflow-wrap: normal;
+  min-width: 6ch;
 }
 .prose th {
   background: var(--surface-2);
